@@ -1,6 +1,6 @@
 # Analytics with Sushil: class files
 
-Setup SQL and notes for every class on the Analytics with Sushil YouTube channel (Snowflake + dbt, in English).
+Setup SQL and notes for every class on the [Analytics with Sushil YouTube channel](https://www.youtube.com/@AnalyticsWithSushil) (Snowflake + dbt, in English).
 The dbt project used in the hands-on classes is [quickbite-dbt](https://github.com/AnalyticsWithSushil/quickbite-dbt).
 
 | Class | Folder |
