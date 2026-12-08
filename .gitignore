@@ -1,0 +1,4 @@
+*.p8
+*.pem
+rsa_key*
+.env
