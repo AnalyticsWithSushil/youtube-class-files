@@ -1,6 +1,6 @@
 # Class 2: Connect dbt to Snowflake (key pair auth)
 
-Video: LINK TO ADD
+Video: https://youtu.be/lKzSlCZHQBo
 
 1. Run `setup-snowflake.sql` in a Snowsight worksheet. It is safe to rerun.
 2. Make a key pair (Git Bash / PowerShell with OpenSSL):
