@@ -8,3 +8,7 @@ The dbt project used in the hands-on classes is [quickbite-dbt](https://github.c
 | 2. Connect dbt to Snowflake (key pair auth) | [class-02-setup](class-02-setup) · [video](https://youtu.be/lKzSlCZHQBo) |
 
 Free daily practice: [DE Gym](https://analyticswithsushil.com/de-gym) · Data jobs: [analyticswithsushil.com/jobs](https://analyticswithsushil.com/jobs)
+
+## License
+
+This project is licensed under [CC BY-NC-SA 4.0](LICENSE). You are welcome to learn from it, fork it and build on it with credit. You may not sell it or use it in paid courses or training without written permission. For commercial or team use, write to hello@analyticswithsushil.com.
