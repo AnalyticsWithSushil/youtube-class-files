@@ -1,0 +1,37 @@
+# YAML in 5 building blocks, with QuickBite examples.
+# A hash starts a comment. Indent with spaces only, never tabs.
+
+# 1. key: value (the space after the colon is required)
+name: quickbite_food_delivery
+version: 1.0.0
+config-version: 2
+
+# 2. a list: one item per line, each starting with "- "
+clean-targets:
+  - target
+  - dbt_packages
+
+# the same kind of list on one line, inside square brackets
+model-paths: [models]
+
+# 3. a dictionary: keys indented under a parent key
+freshness:
+  warn_after: {count: 24, period: hour}
+  error_after: {count: 48, period: hour}
+
+# 4. nesting: the parent owns everything indented below it
+models:
+  quickbite_food_delivery:
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ['staging']
+
+# 5. lists of dictionaries (how properties files describe models)
+# models:
+#   - name: stg_menu_items
+#     columns:
+#       - name: menu_item_id
+#         data_tests:
+#           - not_null
+#           - unique
