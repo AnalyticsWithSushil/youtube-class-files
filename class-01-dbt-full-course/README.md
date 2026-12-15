@@ -1,6 +1,6 @@
 # Class 1: dbt full course in 50 minutes (theory)
 
-Video: link added soon.
+Video: https://youtu.be/R8TsuRzuvpc
 
 You join QuickBite, a food delivery app, as its first analytics engineer. Four business questions take us from data modeling to dbt. The hands-on Snowflake build starts in Class 2.
 

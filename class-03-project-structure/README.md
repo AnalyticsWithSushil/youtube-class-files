@@ -1,6 +1,6 @@
 # Class 3: dbt real time project, project structure and sources
 
-Video: link added soon.
+Video: https://youtu.be/q_9pZBydwXc
 
 Your first week as an analytics engineer on a real dbt project. One business request at QuickBite goes from the stakeholder's question to a Jira ticket, the data model, the repo and the sources file, line by line.
 
