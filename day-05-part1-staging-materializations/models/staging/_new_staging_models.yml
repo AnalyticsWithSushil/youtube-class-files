@@ -1,0 +1,52 @@
+# Day 5: tests for the 5 new staging models. In the project, each block goes in its folder's YAML file.
+version: 2
+
+models:
+  - name: stg_customer_addresses
+    description: One row per customer address. Some customers have more than one default address in RAW (1,725 on 2026-12-17); staging keeps them, a later layer decides.
+    columns:
+      - name: address_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+
+  - name: stg_areas
+    description: One row per delivery area. pin_code is NOT unique (13 repeated values).
+    columns:
+      - name: area_id
+        data_tests: [unique, not_null]
+      - name: city_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_cities')
+                field: city_id
+
+  - name: stg_reviews
+    description: One row per written review attached to a rating.
+    columns:
+      - name: review_id
+        data_tests: [unique, not_null]
+      - name: sentiment_label
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['negative', 'neutral', 'positive']
+
+  - name: stg_payment_methods
+    description: Lookup of 10 payment methods with gateway fee rates.
+    columns:
+      - name: payment_method_id
+        data_tests: [unique, not_null]
+
+  - name: stg_ticket_comments
+    description: One row per comment on a support ticket, by agent or customer.
+    columns:
+      - name: comment_id
+        data_tests: [unique, not_null]
+      - name: commenter_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['agent', 'customer']
