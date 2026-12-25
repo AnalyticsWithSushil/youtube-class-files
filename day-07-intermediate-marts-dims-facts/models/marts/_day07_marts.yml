@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: >
+      One row per order, every status. Company revenue comes from this table.
+      gross_order_value = total_amount. gross_minus_promo_discount = total_amount minus promo_discount_amount
+      (open question with the order system team: for 383 of 9,862 promo orders the discount is already out of total_amount).
+      restaurant_payout_amount = gross_order_value minus platform_commission_amount; commission is charged on the total
+      amount, as the existing marts do (open question with partnerships: subtotal instead?).
+    columns:
+      - name: order_key
+        description: Grain test. Hash of order_id.
+        data_tests: [not_null, unique]
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: restaurant_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_key
+      - name: payment_method_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_payment_methods')
+                field: payment_method_key
+      - name: promo_key
+        description: Never null. Orders without a promo share the key of the "No promotion" unknown member.
+        data_tests: [not_null]
+
+  - name: fct_order_items
+    description: >
+      One row per dish line on an order. Quantity and prices as recorded by the order item source;
+      item_subtotal is quantity times unit price, without the customization delta. Does not reconcile to the
+      order subtotal, see the warning test assert_order_items_reconcile_to_order_subtotal. Use fct_orders for revenue.
+    columns:
+      - name: order_item_key
+        data_tests: [not_null, unique]
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+  - name: dim_menu_items
+    description: One row per dish on a restaurant's menu, from the master list (stg_menu_items).
+    columns:
+      - name: menu_item_key
+        data_tests: [not_null, unique]
+
+  - name: stg_menu_items
+    description: One row per menu item per restaurant (master list of dishes).
+    columns:
+      - name: menu_item_id
+        data_tests: [not_null, unique]

@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_order_items_summary
+    description: >
+      One row per order, with item totals (lines, quantity, item subtotal, categories).
+      View on purpose (folder default is ephemeral) so it can be queried while debugging.
+    columns:
+      - name: order_id
+        description: One row per order.
+        data_tests:
+          - not_null
+          - unique
