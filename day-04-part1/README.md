@@ -1,6 +1,6 @@
 # Day 4, part 1: why dbt, and every config file line by line
 
-Video: link added after upload.
+Video: https://youtu.be/B-aFKoh_ows
 
 ## What this class covers
 
@@ -62,4 +62,4 @@ Same SQL file, four places. Never type a schema name inside a model: use `ref()`
 
 How do you make sure a developer can never overwrite production data? Three layers: roles (the dev role has no rights on prod), the schema macro (anything that is not prod goes to a DEV schema), and process (only scheduled jobs build prod).
 
-Next: Day 4, part 2, your first source, its freshness, and your first staging model.
+Next: [Day 4, part 2](../day-04-part2-sources-first-model), your first source, its freshness, and your first staging model.
