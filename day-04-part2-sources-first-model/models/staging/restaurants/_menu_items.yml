@@ -1,0 +1,38 @@
+models:
+  - name: stg_menu_items
+    description: >
+      Staging model for the QuickBite menu catalog.
+      Grain: one row per menu_item_id.
+    config:
+      materialized: table
+    columns:
+      - name: menu_item_id
+        description: Primary key of the menu item.
+        data_tests:
+          - not_null
+          - unique
+      - name: restaurant_id
+        description: Restaurant that sells this item.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_restaurants')
+                field: restaurant_id
+      - name: item_name
+        description: Display name of the item, trimmed.
+      - name: item_category
+        description: Menu category in lower case, for example main course or beverage.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['bread', 'main course', 'snack', 'beverage', 'salad',
+                         'dessert', 'starter', 'combo', 'soup', 'rice']
+      - name: base_price
+        description: Listed price in rupees before customizations.
+        data_tests:
+          - not_null
+      - name: is_vegetarian
+        description: True when the item is vegetarian.
+      - name: is_available
+        description: True when the item can be ordered today.
