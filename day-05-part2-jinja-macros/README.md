@@ -1,6 +1,6 @@
 # Day 5, part 2: Jinja and macros
 
-Video: link added after upload.
+Video: https://youtu.be/pwn91tfow4M
 
 Copy these files into the [quickbite-dbt](https://github.com/AnalyticsWithSushil/quickbite-dbt) project, under `dbt/`:
 
