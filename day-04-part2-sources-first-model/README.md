@@ -7,10 +7,25 @@ Video: https://youtu.be/8Jy7x82auVg
 1. dbt sources: `_sources.yml` line by line, and why `source()` beats a typed table name
 2. Source freshness: [freshness-example.yml](freshness-example.yml)
 3. 7 real dbt mistakes and how to read each error
-4. Your first staging model, `stg_menu_items`, with 3 CTEs and tests. Write it along with the video
+4. Your first staging model, `stg_menu_items`, with 3 CTEs and 6 tests
 5. What dbt sends to Snowflake when you press run, transient tables and query tags
 6. Materializations, and which config wins: the model file, YAML or `dbt_project.yml`
 7. Node selection, logs, artifacts and 10 interview questions
+
+## The first staging model
+
+Copy these two files into the [quickbite-dbt](https://github.com/AnalyticsWithSushil/quickbite-dbt) project, under `dbt/`, at the same paths:
+
+| File | What it is |
+|---|---|
+| [stg_menu_items.sql](models/staging/restaurants/stg_menu_items.sql) | The model: rename, cast, clean. One row per menu item |
+| [_menu_items.yml](models/staging/restaurants/_menu_items.yml) | Descriptions and 6 tests |
+
+```
+dbt build --select stg_menu_items
+```
+
+The YAML file says `materialized: table` and the model says `view`, on purpose. Build it and look in Snowflake: the setting inside the model wins.
 
 ## Add freshness to QuickBite
 
